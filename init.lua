@@ -98,6 +98,9 @@ vim.g.have_nerd_font = true
 -- NOTE: You can change these options as you wish!
 --  For more options, you can see `:help option-list`
 
+-- Set termguicolors
+vim.o.termguicolors = true
+
 -- Make line numbers default
 vim.o.number = true
 -- You can also add relative line numbers, to help with jumping.
@@ -927,7 +930,7 @@ require('lazy').setup({
       -- Load the colorscheme here.
       -- Like many other themes, this one has different styles, and you could load
       -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-      vim.cmd.colorscheme 'darkblue'
+      vim.cmd.colorscheme 'unokai'
     end,
   },
 
@@ -1012,6 +1015,7 @@ require('lazy').setup({
   },
   {
     'stevearc/aerial.nvim',
+    branch = 'nvim-0.11',
     opts = {
       on_attach = function(bufnr)
         vim.keymap.set('n', '<leader>a', '<cmd>AerialToggle! right<CR>', { buffer = bufnr, desc = 'Toggle symbol outline' })
@@ -1084,7 +1088,7 @@ require('lazy').setup({
   { -- Highlight, edit, and navigate code
     'nvim-treesitter/nvim-treesitter',
     build = ':TSUpdate',
-    main = 'nvim-treesitter.config', -- Sets main module to use for opts
+    main = 'nvim-treesitter.configs', -- Sets main module to use for opts
     -- [[ Configure Treesitter ]] See `:help nvim-treesitter`
     opts = {
       ensure_installed = { 'bash', 'c', 'diff', 'html', 'lua', 'luadoc', 'markdown', 'markdown_inline', 'query', 'vim', 'vimdoc' },
